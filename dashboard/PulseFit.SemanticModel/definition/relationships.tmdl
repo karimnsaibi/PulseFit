@@ -1,0 +1,55 @@
+relationship 5df8435d-3bd1-429a-8bec-eb0696279cda
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBookings.booking_date
+	toColumn: LocalDateTable_37cf233a-a9d2-4dd6-905c-f6e3c49f9b48.Date
+
+relationship AutoDetected_1d2cd56e-13a1-42f0-bc8d-7e0941a22ff9
+	fromColumn: FactBookings.class_id
+	toColumn: DimClasses.class_id
+
+relationship 2192d4d0-5f4c-4ce3-bd3b-c0d4e7f1c43e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMembers.join_date
+	toColumn: LocalDateTable_29c309c6-a08f-4e07-bd84-1ad015c9cc32.Date
+
+relationship AutoDetected_bdc1b297-1999-4f62-af32-474754450d32
+	fromColumn: FactBookings.member_id
+	toColumn: DimMembers.member_id
+
+relationship AutoDetected_60fd3522-3934-48f3-b14f-2c50457180e5
+	fromColumn: FactPayments.member_id
+	toColumn: DimMembers.member_id
+
+relationship d6eace5a-4025-4a5f-b00d-622e73a3fc86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimTrainers.hire_date
+	toColumn: LocalDateTable_110d55c3-d636-4e1d-9cdf-6bffc16a40b9.Date
+
+relationship AutoDetected_92cc4385-17fd-4e06-a9d4-b4b3a43e88e8
+	fromColumn: DimClasses.trainer_id
+	toColumn: DimTrainers.trainer_id
+
+relationship e4ad5bf0-0ffa-425f-a299-bb54f5b39c00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactVisits.check_out_time
+	toColumn: LocalDateTable_2ac8d3d6-3ced-4810-b1bd-0112e3b8b46f.Date
+
+relationship AutoDetected_91fb683b-b4d6-48a1-befe-e2c46715b72f
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: FactVisits.member_id
+	toColumn: DimMembers.member_id
+
+relationship b0070c98-10a6-41a1-abb4-b8af9d2b0160
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_41cc8e1f-2d2f-41f7-8996-7f999c1e3cdc.Date
+
+relationship 9bf987c4-be50-5b63-b430-baff79bbd65e
+	fromColumn: FactPayments.payment_date
+	toColumn: DimDate.Date
+
+relationship FactVisits_visit_date_DimDate_Date
+	fromColumn: FactVisits.visit_date
+	toColumn: DimDate.Date
+

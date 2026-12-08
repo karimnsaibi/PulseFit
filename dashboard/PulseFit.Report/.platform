@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PulseFit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ba0135ff-cea2-406d-83b4-e08d8140a241"
+  }
+}

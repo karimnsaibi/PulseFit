@@ -1,0 +1,44 @@
+table DimDate
+	lineageTag: fc6cf501-c783-448f-94dc-7af2488d3db1
+
+	column Date
+		formatString: General Date
+		lineageTag: a83a4fd4-034d-4a96-acce-2780df698a64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: b0070c98-10a6-41a1-abb4-b8af9d2b0160
+			defaultHierarchy: LocalDateTable_41cc8e1f-2d2f-41f7-8996-7f999c1e3cdc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(DimDate[Date], "MMM YYYY")
+		lineageTag: 6221ede8-ff7e-4a1b-a329-aa615f5de671
+		summarizeBy: none
+		sortByColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DimDate[Date])
+		formatString: 0
+		lineageTag: 4c0206b8-c9d4-4844-9793-500c856c80cf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNum = MONTH(DimDate[Date])
+		formatString: 0
+		lineageTag: 7464029f-95fa-4317-8dcc-6e0c7c646861
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR(DATE(2022, 1, 1), DATE(2026, 12, 31))
+
+	annotation PBI_Id = c40764d7cc1141069553a544082561a9
+

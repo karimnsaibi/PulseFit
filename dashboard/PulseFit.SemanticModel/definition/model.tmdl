@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FactBookings","DimClasses","DimMembers","FactPayments","DimTrainers","FactVisits"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1105.0 (25.07)+decbc46fce458c5b8d5109d6f32a743f2ac949c8
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table FactBookings
+ref table DateTableTemplate_bdea4544-c95a-4346-9ece-2b719655e9b8
+ref table LocalDateTable_37cf233a-a9d2-4dd6-905c-f6e3c49f9b48
+ref table DimClasses
+ref table DimMembers
+ref table LocalDateTable_29c309c6-a08f-4e07-bd84-1ad015c9cc32
+ref table FactPayments
+ref table DimTrainers
+ref table LocalDateTable_110d55c3-d636-4e1d-9cdf-6bffc16a40b9
+ref table FactVisits
+ref table LocalDateTable_2ac8d3d6-3ced-4810-b1bd-0112e3b8b46f
+ref table DimDate
+ref table LocalDateTable_41cc8e1f-2d2f-41f7-8996-7f999c1e3cdc
+
+ref cultureInfo en-US
+

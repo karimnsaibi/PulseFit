@@ -1,0 +1,63 @@
+table DimTrainers
+	lineageTag: a31b7d1c-65d9-4edb-a634-7fa7645fd900
+
+	column trainer_id
+		dataType: string
+		lineageTag: acd39d03-2147-47b6-8eb7-42041f8ec6b7
+		summarizeBy: none
+		sourceColumn: trainer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: cab831e2-0583-4da4-9a0d-2eafb5428ee7
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialization
+		dataType: string
+		lineageTag: e41aa639-2f80-41f5-aa88-43472450a356
+		summarizeBy: none
+		sourceColumn: specialization
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch
+		dataType: string
+		lineageTag: 6b050c37-839a-4bd3-9dfc-96e3a7650db1
+		summarizeBy: none
+		sourceColumn: branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0365649c-3d36-460e-b637-99d9cf037faa
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: d6eace5a-4025-4a5f-b00d-622e73a3fc86
+			defaultHierarchy: LocalDateTable_110d55c3-d636-4e1d-9cdf-6bffc16a40b9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimTrainers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "trainers_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"trainer_id", type text}, {"full_name", type text}, {"specialization", type text}, {"branch", type text}, {"hire_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

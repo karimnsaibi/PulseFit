@@ -1,0 +1,123 @@
+table DimMembers
+	lineageTag: bad93e63-f9ba-4398-870a-57a3ed0c295b
+
+	/// Share of members whose status is Active.
+	measure 'Retention Rate' = DIVIDE(CALCULATE(COUNT(DimMembers[member_id]), DimMembers[status]="Active"), COUNT(DimMembers[member_id]))
+		formatString: 0%
+		lineageTag: 6336d258-7833-4cea-8eff-c4bfbf988a94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Members whose status is Active.
+	measure 'Active Members' = CALCULATE(COUNTROWS(DimMembers), DimMembers[status] = "Active")
+		formatString: #,0
+		lineageTag: 7b97ee2b-e63e-4aa0-9815-bdc4b942127f
+
+	/// All members in the clean data.
+	measure 'Total Members' = COUNTROWS(DimMembers)
+		formatString: #,0
+		lineageTag: 3a98e4e9-57a3-458d-b8bf-bf45e710baa8
+
+	column member_id
+		dataType: string
+		lineageTag: 59bea129-bfd3-4877-b97d-50ef334d3321
+		summarizeBy: none
+		sourceColumn: member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 45e176c0-e1e2-454a-9602-1cc48d6257c8
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: ea9add65-010a-4ecd-afc1-1ec3f50847fa
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 99144ad6-57f5-4cfb-ab6c-ead7d3b70464
+		summarizeBy: sum
+		sourceColumn: phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 0d383ace-023b-4925-b3c0-dc465b1b269b
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e136a997-7d12-4720-8e95-88035b5afd85
+		summarizeBy: none
+		sourceColumn: join_date
+
+		variation Variation
+			isDefault
+			relationship: 2192d4d0-5f4c-4ce3-bd3b-c0d4e7f1c43e
+			defaultHierarchy: LocalDateTable_29c309c6-a08f-4e07-bd84-1ad015c9cc32.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column membership_type
+		dataType: string
+		lineageTag: 7ffd74bd-bb44-4e1c-9362-eb951035b79b
+		summarizeBy: none
+		sourceColumn: membership_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 1e291ad0-96c6-46f3-b64d-9ae3ca503ebe
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_branch
+		dataType: string
+		lineageTag: 6aecaf26-7f49-47f5-8233-575530adb898
+		summarizeBy: none
+		sourceColumn: home_branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_year
+		dataType: int64
+		formatString: 0
+		lineageTag: fe6822bd-068f-4ad8-8f1e-579b34ad790c
+		summarizeBy: sum
+		sourceColumn: birth_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMembers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "members_clean.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"member_id", type text}, {"full_name", type text}, {"email", type text}, {"phone_number", Int64.Type}, {"gender", type text}, {"join_date", type date}, {"membership_type", type text}, {"status", type text}, {"home_branch", type text}, {"birth_year", Int64.Type}}),
+				    #"Fixed Type Casing" = Table.TransformColumns(#"Changed Type", {{"membership_type", each if Text.Upper(_) = "VIP" then "VIP" else Text.Proper(_), type text}})
+				in
+				    #"Fixed Type Casing"
+
+	annotation PBI_ResultType = Table
+

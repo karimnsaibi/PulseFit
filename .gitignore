@@ -1,5 +1,3 @@
-# Data generation scripts
-generate_raw_data.py
 
 # Python
 __pycache__/
@@ -19,9 +17,15 @@ dist/
 week 2/data_modeling_plan.pdf
 week 2/measure_definitions.pdf
 week 2/data_model_diagram.pdf
-clean_all_fact_data.py
 Business Intelligence Project.pdf
-clean_fact_payments.py
 week 3/powerbi_detailed_guide.md
 week 4/presentation_slides.md
 week 4/presentation_slides.pdf
+
+# Local copies
+bi-project.pptx
+week 4/presentation.txt
+
+# Power BI project local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

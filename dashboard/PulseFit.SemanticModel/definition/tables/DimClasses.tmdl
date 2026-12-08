@@ -1,0 +1,80 @@
+table DimClasses
+	lineageTag: 8803a89d-110f-4e39-bb53-b2711697935f
+
+	measure Measure
+		lineageTag: ef9f3c59-c146-4fe8-bd19-34cab79c12fe
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column class_id
+		dataType: string
+		lineageTag: eda19f5f-d2cc-4651-a1e9-e784f905f2a4
+		summarizeBy: none
+		sourceColumn: class_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_name
+		dataType: string
+		lineageTag: 46695d2d-d853-47aa-bc4d-7dca51a76ba6
+		summarizeBy: none
+		sourceColumn: class_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column trainer_id
+		dataType: string
+		lineageTag: 97d5a397-c55e-4f71-86d6-878bc2ba8393
+		summarizeBy: none
+		sourceColumn: trainer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch
+		dataType: string
+		lineageTag: 54cf2d6e-0a23-4fad-9a60-5aefffe374e9
+		summarizeBy: none
+		sourceColumn: branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: string
+		lineageTag: 93648b02-b7d8-4a6e-bd1d-76f312c5d356
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_slot
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: a8f20eb2-5f15-40b2-b080-2036f23ab157
+		summarizeBy: none
+		sourceColumn: time_slot
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column max_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 23632812-8792-4384-acbe-5ad6058f9429
+		summarizeBy: sum
+		sourceColumn: max_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClasses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "classes_clean.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"class_id", type text}, {"class_name", type text}, {"trainer_id", type text}, {"branch", type text}, {"day_of_week", type text}, {"time_slot", type time}, {"max_capacity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

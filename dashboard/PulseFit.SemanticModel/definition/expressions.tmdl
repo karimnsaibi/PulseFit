@@ -1,0 +1,4 @@
+/// Folder with the clean CSVs (data/processed). Change it to your local copy of the repo.
+expression DataFolder = "C:\Users\karim\Documents\PFE Internship Search\draft folder for projects\PulseFit\PulseFit\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 92377948-82db-4c8a-abee-30cafcbb5da3
+

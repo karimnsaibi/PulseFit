@@ -1,0 +1,86 @@
+table FactPayments
+	lineageTag: 0efc8859-524d-4f7b-9375-dd760fe82c67
+
+	measure 'Total Revenue' = SUM(FactPayments[amount])
+		formatString: 0
+		lineageTag: 4d588c26-5859-46a1-82c3-f3581b185aeb
+
+	measure 'MOM Growth' =
+			
+			VAR Currentt = [Total Revenue]
+			VAR Previouss = CALCULATE([Total Revenue], PREVIOUSMONTH(DimDate[Date]))
+			RETURN DIVIDE(Currentt - Previouss, Previouss, 0)
+		lineageTag: 810cec8f-9dc3-4b1a-aa36-8793757de115
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Total revenue divided by the number of distinct paying members.
+	measure 'Revenue per Member' = DIVIDE([Total Revenue], DISTINCTCOUNT(FactPayments[member_id]))
+		formatString: #,0
+		lineageTag: c5229321-7948-474b-a600-6d6c0425879d
+
+	column payment_id
+		dataType: string
+		lineageTag: 2327ffe9-c161-4013-acde-2be4b265a4fa
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_id
+		dataType: string
+		lineageTag: 22065162-16e4-4252-bbf8-f5a194b4e138
+		summarizeBy: none
+		sourceColumn: member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f76522cf-3141-41df-9ceb-cdc947352014
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ea9092b-9a82-4656-a35f-8760772800cc
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: d458bf93-f3f0-4fec-8ded-b00fc5ce26b3
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column membership_type
+		dataType: string
+		lineageTag: 6274b6b5-fc8e-4ee5-99ea-ca839c700be5
+		summarizeBy: none
+		sourceColumn: membership_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactPayments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "payments_clean.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"payment_id", type text}, {"member_id", type text}, {"date", type date}, {"amount", Int64.Type}, {"payment_method", type text}, {"membership_type", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"date", "payment_date"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

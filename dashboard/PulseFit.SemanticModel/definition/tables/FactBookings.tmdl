@@ -1,0 +1,78 @@
+table FactBookings
+	lineageTag: c21467d3-52c2-4cf7-a485-0b57c10ed22e
+
+	/// Number of class bookings.
+	measure 'Total Bookings' = COUNTROWS(FactBookings)
+		formatString: #,0
+		lineageTag: 2681a88a-ae40-47bd-9d5f-d4e6705150a5
+
+	/// Share of bookings with status No-show.
+	measure 'No-show Rate' = DIVIDE(CALCULATE(COUNTROWS(FactBookings), FactBookings[status] = "No-show"), COUNTROWS(FactBookings))
+		formatString: 0.0%
+		lineageTag: 8e224a05-16fe-4a03-8d0f-c68a628605e6
+
+	/// Share of bookings with status Attended.
+	measure 'Attendance Rate' = DIVIDE(CALCULATE(COUNTROWS(FactBookings), FactBookings[status] = "Attended"), COUNTROWS(FactBookings))
+		formatString: 0.0%
+		lineageTag: 7d8fcfbd-33cc-4109-8814-153b344893c4
+
+	column booking_id
+		dataType: string
+		lineageTag: cf6fd1bd-fcee-497f-9253-90bbc27ee5a6
+		summarizeBy: none
+		sourceColumn: booking_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_id
+		dataType: string
+		lineageTag: 67576aff-b296-4245-88af-f2f442257136
+		summarizeBy: none
+		sourceColumn: member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column class_id
+		dataType: string
+		lineageTag: b3c0608d-3019-4a83-8543-cb6b88d4fdcc
+		summarizeBy: none
+		sourceColumn: class_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: dbcae1e1-5613-45c8-a1f6-405f6749f17e
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 859b2ff0-e6a4-4347-84ae-b8fadb6d8a31
+		summarizeBy: none
+		sourceColumn: booking_date
+
+		variation Variation
+			isDefault
+			relationship: 5df8435d-3bd1-429a-8bec-eb0696279cda
+			defaultHierarchy: LocalDateTable_37cf233a-a9d2-4dd6-905c-f6e3c49f9b48.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactBookings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "bookings_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"booking_id", type text}, {"member_id", type text}, {"class_id", type text}, {"status", type text}, {"booking_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

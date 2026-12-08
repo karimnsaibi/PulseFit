@@ -1,0 +1,117 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 147.55555894639755
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 975.07146628971145,
+            "y": 525.11604330851787
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "fc6cf501-c783-448f-94dc-7af2488d3db1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 340.70642126702694,
+            "y": 371.63692379917586
+          },
+          "nodeIndex": "FactBookings",
+          "nodeLineageTag": "c21467d3-52c2-4cf7-a485-0b57c10ed22e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 344.9598713196109,
+            "y": 58.0841427997952
+          },
+          "nodeIndex": "DimClasses",
+          "nodeLineageTag": "8803a89d-110f-4e39-bb53-b2711697935f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 631.60431786670222,
+            "y": 257.80107786413771
+          },
+          "nodeIndex": "DimMembers",
+          "nodeLineageTag": "bad93e63-f9ba-4398-870a-57a3ed0c295b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 810.34595058207867,
+            "y": 62.833657119918087
+          },
+          "nodeIndex": "DimTrainers",
+          "nodeLineageTag": "a31b7d1c-65d9-4edb-a634-7fa7645fd900",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 534.35487298503824,
+            "y": 639.4521900566433
+          },
+          "nodeIndex": "FactPayments",
+          "nodeLineageTag": "0efc8859-524d-4f7b-9375-dd760fe82c67",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1175.8157871353544,
+            "y": 164.71970619968914
+          },
+          "nodeIndex": "FactVisits",
+          "nodeLineageTag": "41b06a2e-3257-4e70-bb72-391b73f0bc79",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

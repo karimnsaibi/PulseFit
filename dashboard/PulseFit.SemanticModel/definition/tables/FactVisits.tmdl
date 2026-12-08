@@ -1,0 +1,84 @@
+table FactVisits
+	lineageTag: 41b06a2e-3257-4e70-bb72-391b73f0bc79
+
+	measure 'Total Visits' = COUNT(FactVisits[visit_id])
+		formatString: 0
+		lineageTag: 5dcdd751-3583-4581-972a-4196fe22f9c3
+
+	/// Average visits per visiting member.
+	measure 'Visits per Member' = DIVIDE([Total Visits], DISTINCTCOUNT(FactVisits[member_id]))
+		formatString: 0.0
+		lineageTag: aefea190-29f0-40fb-b3c2-03b9891365d5
+
+	column visit_id
+		dataType: string
+		lineageTag: 6d9ecdef-df65-480e-b291-6b8a86968927
+		summarizeBy: none
+		sourceColumn: visit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_id
+		dataType: string
+		lineageTag: 7d29f96c-42b9-4232-8bea-dc22fe716d55
+		summarizeBy: none
+		sourceColumn: member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch
+		dataType: string
+		lineageTag: 5b661b4f-65c1-4a41-8aff-32f6a80ead3b
+		summarizeBy: none
+		sourceColumn: branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_in_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5608a405-f84d-4b2a-af72-a13a71c443e8
+		summarizeBy: none
+		sourceColumn: check_in_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_out_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00019d8c-b038-45fc-bfc4-527287f05cf8
+		summarizeBy: none
+		sourceColumn: check_out_time
+
+		variation Variation
+			isDefault
+			relationship: e4ad5bf0-0ffa-425f-a299-bb54f5b39c00
+			defaultHierarchy: LocalDateTable_2ac8d3d6-3ced-4810-b1bd-0112e3b8b46f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date part of check_in_time, used to relate visits to DimDate.
+	column visit_date = DATE(YEAR(FactVisits[check_in_time]), MONTH(FactVisits[check_in_time]), DAY(FactVisits[check_in_time]))
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fed691e2-a470-4ad5-a11f-49a09f61bc71
+		summarizeBy: none
+
+	/// Hour of check-in (0-23).
+	column check_in_hour = HOUR(FactVisits[check_in_time])
+		dataType: int64
+		lineageTag: 3388e35b-12c1-4435-87aa-22ba0eab1a3f
+		summarizeBy: none
+
+	partition FactVisits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "visits_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_id", type text}, {"member_id", type text}, {"branch", type text}, {"check_in_time", type datetime}, {"check_out_time", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
