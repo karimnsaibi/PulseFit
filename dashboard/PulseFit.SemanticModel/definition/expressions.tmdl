@@ -1,4 +1,5 @@
-/// Folder with the clean CSVs (data/processed). Change it to your local copy of the repo.
-expression DataFolder = "C:\Users\karim\Documents\PFE Internship Search\draft folder for projects\PulseFit\PulseFit\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+/// Where the clean CSVs are read from. Default: the public GitHub repo, so the report refreshes anywhere.
+/// To use a local copy instead, set it to the full path of the data/processed folder (ending with a backslash).
+expression DataFolder = "https://raw.githubusercontent.com/karimnsaibi/PulseFit/main/data/processed/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 92377948-82db-4c8a-abee-30cafcbb5da3
 

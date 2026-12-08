@@ -51,7 +51,8 @@ The original course version is kept as `week 4/Final_Dashboard.pbix`.
 **Dec 2026 update** (rebuilt with Claude Code and Microsoft's Power BI authoring tools):
 - Fixed a model bug: visits were related to the date table through a date-time column, so no visit
   matched a date and the year slicer did not filter visits. Visits now join on a `visit_date` column.
-- Data source is now a `DataFolder` parameter instead of a hard-coded path.
+- Data source is now a `DataFolder` parameter instead of a hard-coded path. By default it reads the
+  clean CSVs from this GitHub repo, so the report refreshes on any machine.
 - Membership types are normalized in Power Query (e.g. "ANNUAL" -> "Annual").
 - New measures (Active Members, Visits per Member, Revenue per Member, No-show Rate, Attendance Rate)
   and a new **Members & Activity** page with a branch scorecard.
@@ -92,8 +93,10 @@ python "week 1/generate_raw_data.py"     # optional: regenerates data/raw (rando
 jupyter notebook "week 1/PulseFit_ETL.ipynb"   # run all cells -> data/processed
 python clean_all_fact_data.py
 ```
-Then open `dashboard/PulseFit.pbip` in Power BI Desktop, set the `DataFolder` parameter
-(Transform data > Edit parameters) to your `data/processed` folder, and refresh.
+Then open `dashboard/PulseFit.pbip` in Power BI Desktop and click Refresh (choose *Anonymous* if
+asked how to connect). The data loads from this repo's `data/processed` folder on GitHub. To use
+your own copy instead (for example after re-running the scripts), set the `DataFolder` parameter
+(Transform data > Edit parameters) to the full path of your local `data\processed\` folder.
 
 ## Tools
 Python (pandas, numpy), Jupyter, Power BI Desktop, DAX.

@@ -70,7 +70,7 @@ table DimClasses
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "classes_clean.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "classes_clean.csv") else File.Contents(DataFolder & "classes_clean.csv")),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"class_id", type text}, {"class_name", type text}, {"trainer_id", type text}, {"branch", type text}, {"day_of_week", type text}, {"time_slot", type time}, {"max_capacity", Int64.Type}})
 				in

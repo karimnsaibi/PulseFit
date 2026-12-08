@@ -75,7 +75,7 @@ table FactPayments
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "payments_clean.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "payments_clean.csv") else File.Contents(DataFolder & "payments_clean.csv")),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"payment_id", type text}, {"member_id", type text}, {"date", type date}, {"amount", Int64.Type}, {"payment_method", type text}, {"membership_type", type text}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"date", "payment_date"}})

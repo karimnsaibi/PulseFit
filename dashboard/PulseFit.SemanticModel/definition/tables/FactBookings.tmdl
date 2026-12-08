@@ -68,7 +68,7 @@ table FactBookings
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "bookings_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "bookings_clean.csv") else File.Contents(DataFolder & "bookings_clean.csv")),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"booking_id", type text}, {"member_id", type text}, {"class_id", type text}, {"status", type text}, {"booking_date", type date}})
 				in

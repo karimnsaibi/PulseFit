@@ -112,7 +112,7 @@ table DimMembers
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "members_clean.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "members_clean.csv") else File.Contents(DataFolder & "members_clean.csv")),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"member_id", type text}, {"full_name", type text}, {"email", type text}, {"phone_number", Int64.Type}, {"gender", type text}, {"join_date", type date}, {"membership_type", type text}, {"status", type text}, {"home_branch", type text}, {"birth_year", Int64.Type}}),
 				    #"Fixed Type Casing" = Table.TransformColumns(#"Changed Type", {{"membership_type", each if Text.Upper(_) = "VIP" then "VIP" else Text.Proper(_), type text}})

@@ -74,7 +74,7 @@ table FactVisits
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "visits_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "visits_clean.csv") else File.Contents(DataFolder & "visits_clean.csv")),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"visit_id", type text}, {"member_id", type text}, {"branch", type text}, {"check_in_time", type datetime}, {"check_out_time", type datetime}})
 				in

@@ -53,7 +53,7 @@ table DimTrainers
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "trainers_clean.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document((if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "trainers_clean.csv") else File.Contents(DataFolder & "trainers_clean.csv")),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"trainer_id", type text}, {"full_name", type text}, {"specialization", type text}, {"branch", type text}, {"hire_date", type date}})
 				in
